@@ -1,3 +1,13 @@
+# 1.1.80
+
+## 中文
+
+- 修复 `working-directory-compat` 在 DSH `<= 0.2.0`（如 `0.2.0-rc.2`）上的启动崩溃问题：此前 `dsh-purge` 在 `agent-loop` 激活前抢先注册 `cwd` 提示词变量，导致 `agent-loop` 启动报 `prompt variable "cwd" is already registered`。现改为仅在宿主存在 `workingDirectory` 服务（`0.2.1+`）时注册 `cwd`。
+
+## English
+
+- Fixed a startup crash on DSH `<= 0.2.0` (such as `0.2.0-rc.2`) where `working-directory-compat` registered the `cwd` prompt variable before `agent-loop` activated (`prompt variable "cwd" is already registered`). `cwd` is now registered only when the host provides the `workingDirectory` service (`0.2.1+`).
+
 # 1.1.79
 
 ## 中文
